@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEAR | Products</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">G<span>EAR</span><small>.</small></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a class="active" href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="cart.html" class="cart-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="page-banner">
+        <p class="section-label">GEAR COLLECTION</p>
+        <h1>OUR <span>PRODUCTS</span></h1>
+        <p>Discover gaming equipment and accessories for every gamer.</p>
+    </section>
+
+    <section class="section">
+        <div class="product-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput"
+                    placeholder="Search gaming products...">
+            </div>
+
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Keyboard">Keyboards</option>
+                <option value="Mouse">Gaming Mice</option>
+                <option value="Headset">Headsets</option>
+                <option value="Monitor">Monitors</option>
+                <option value="Accessories">Accessories</option>
+            </select>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">G<span>EAR</span><small>.</small></a>
+    <p>Gaming Items Exchange and Accessories Retail.</p>
+    <div class="footer-bottom">© 2026 GEAR. All Rights Reserved.</div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

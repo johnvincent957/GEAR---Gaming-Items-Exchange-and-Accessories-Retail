@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEAR | Contact Us</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">G<span>EAR</span><small>.</small></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a class="active" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="cart.html" class="cart-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="page-banner">
+        <p class="section-label">WE ARE HERE TO HELP</p>
+        <h1>CONTACT <span>US</span></h1>
+        <p>Questions, suggestions, or concerns? Get in touch with us.</p>
+    </section>
+
+    <section class="section contact-layout">
+
+        <div class="contact-info">
+            <p class="section-label">GET IN TOUCH</p>
+            <h2>LET'S <span>CONNECT.</span></h2>
+            <p>
+                We welcome your questions and feedback.
+                Complete the form and let us know how we can help.
+            </p>
+
+            <div class="contact-detail">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h3>Email</h3>
+                    <p>gear@example.com</p>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <i class="fas fa-location-dot"></i>
+                <div>
+                    <h3>Location</h3>
+                    <p>Philippines</p>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h3>Customer Support</h3>
+                    <p>Monday - Saturday</p>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <h2>SEND US A MESSAGE</h2>
+
+            <label for="contactName">Full Name</label>
+            <input type="text" id="contactName"
+                placeholder="Enter your name" required>
+
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail"
+                placeholder="Enter your email" required>
+
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject"
+                placeholder="Enter subject" required>
+
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage"
+                    placeholder="Write your message here..."
+                    required></textarea>
+
+            <button type="submit" class="btn">
+                SEND MESSAGE <i class="fas fa-paper-plane"></i>
+            </button>
+
+            <p id="formMessage" class="form-message"></p>
+        </form>
+
+    </section>
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">G<span>EAR</span><small>.</small></a>
+    <p>Gaming Items Exchange and Accessories Retail.</p>
+    <div class="footer-bottom">© 2026 GEAR. All Rights Reserved.</div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
