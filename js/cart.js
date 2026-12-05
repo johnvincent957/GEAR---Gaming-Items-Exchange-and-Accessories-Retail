@@ -1,6 +1,6 @@
 
 /* ======================================
-GEAR - SHOPPING CART SYSTEM
+ GEAR - SHOPPING CART SYSTEM
 ====================================== */
 
 const CART_KEY = "gearShoppingCart";
