@@ -449,16 +449,104 @@ function createProductCard(product) {
                         ${formatPrice(product.price)}
                     </span>
 
-                    <button class="add-cart"
-                            data-id="${product.id}">
-                        <i class="fas fa-cart-plus"></i> ADD
-                    </button>
+                    <div class="product-actions">
+                        <button class="details-button"
+                                data-details-id="${product.id}"
+                                aria-label="View details for ${product.name}">
+                            <i class="fas fa-eye"></i> DETAILS
+                        </button>
+                        <button class="add-cart"
+                                data-id="${product.id}">
+                            <i class="fas fa-cart-plus"></i> ADD
+                        </button>
+                    </div>
 
                 </div>
             </div>
         </div>
     `;
 }
+
+
+/* PRODUCT DETAILS MODAL */
+
+function openProductDetails(productId) {
+    const product = products.find(item => item.id === productId);
+    if (!product) return;
+
+    let modal = document.getElementById("productDetailsModal");
+
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "productDetailsModal";
+        modal.className = "product-modal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        document.body.appendChild(modal);
+    }
+
+    modal.innerHTML = `
+        <div class="product-modal-backdrop" data-close-details></div>
+        <div class="product-modal-content">
+            <button class="modal-close" data-close-details aria-label="Close product details">
+                <i class="fas fa-xmark"></i>
+            </button>
+            <div class="product-modal-image">
+                <img src="${product.image}" alt="${product.name}">
+            </div>
+            <div class="product-modal-info">
+                <span class="product-category">${product.category}</span>
+                <h2>${product.name}</h2>
+                <p class="modal-description">${product.description}</p>
+
+                <div class="product-spec-grid">
+                    <div>
+                        <i class="fas fa-circle-check"></i>
+                        <span><strong>Availability</strong><br>In stock</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-shield-halved"></i>
+                        <span><strong>Warranty</strong><br>1 year limited</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-truck-fast"></i>
+                        <span><strong>Delivery</strong><br>3-7 business days</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-rotate-left"></i>
+                        <span><strong>Returns</strong><br>7-day return policy</span>
+                    </div>
+                </div>
+
+                <div class="modal-price-row">
+                    <span class="product-price">${formatPrice(product.price)}</span>
+                    <button class="add-cart" data-id="${product.id}">
+                        <i class="fas fa-cart-plus"></i> ADD TO CART
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    modal.classList.add("active");
+    document.body.classList.add("modal-open");
+}
+
+document.addEventListener("click", function(event) {
+    const detailsButton = event.target.closest("[data-details-id]");
+
+    if (detailsButton) {
+        openProductDetails(Number(detailsButton.dataset.detailsId));
+    }
+
+    if (event.target.closest("[data-close-details]")) {
+        const modal = document.getElementById("productDetailsModal");
+        if (modal) {
+            modal.classList.remove("active");
+            document.body.classList.remove("modal-open");
+        }
+    }
+});
 
 
 /* HOME PAGE FEATURED PRODUCTS */

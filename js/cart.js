@@ -60,10 +60,12 @@ function addToCart(productId) {
 
     if (existingItem) {
         existingItem.quantity++;
+        existingItem.description = product.description;
     } else {
         cart.push({
             id: product.id,
             name: product.name,
+            description: product.description,
             price: product.price,
             image: product.image,
             quantity: 1
@@ -142,6 +144,10 @@ function displayCartPage() {
                 <div class="cart-row-info">
 
                     <h3>${item.name}</h3>
+
+                    <p class="cart-item-description">
+                        ${item.description || (products.find(product => product.id === item.id) || {}).description || "Gaming gear selected for your setup."}
+                    </p>
 
                     <p>${formatPrice(item.price)}</p>
 
@@ -253,23 +259,76 @@ if (checkoutButton) {
             return;
         }
 
-        const total = getCartTotal();
+        const checkoutModal = document.getElementById("checkoutModal");
+        const checkoutTotal = document.getElementById("checkoutTotal");
 
-        const confirmed = confirm(
-            "Confirm your GEAR order?\n\n" +
-            "Total: " + formatPrice(total)
-        );
-
-        if (confirmed) {
-            alert(
-                "Thank you for shopping at GEAR!\n\n" +
-                "Your sample order has been placed successfully."
-            );
-
-            saveCart([]);
-            displayCartPage();
+        if (checkoutModal) {
+            checkoutTotal.textContent = formatPrice(getCartTotal());
+            checkoutModal.classList.add("active");
+            document.body.classList.add("modal-open");
         }
 
+    });
+}
+
+
+/* CLOSE CHECKOUT MODAL */
+
+document.addEventListener("click", function(event) {
+    if (!event.target.closest("[data-close-checkout]")) return;
+
+    const checkoutModal = document.getElementById("checkoutModal");
+    if (checkoutModal) {
+        checkoutModal.classList.remove("active");
+        document.body.classList.remove("modal-open");
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key !== "Escape") return;
+
+    document.querySelectorAll(".product-modal.active, .checkout-modal.active")
+        .forEach(modal => modal.classList.remove("active"));
+    document.body.classList.remove("modal-open");
+});
+
+
+/* SUBMIT CHECKOUT DETAILS */
+
+const checkoutForm = document.getElementById("checkoutForm");
+
+if (checkoutForm) {
+    checkoutForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        if (!checkoutForm.checkValidity()) {
+            checkoutForm.reportValidity();
+            return;
+        }
+
+        const name = document.getElementById("deliveryName").value.trim();
+        const address = document.getElementById("deliveryAddress").value.trim();
+        const city = document.getElementById("deliveryCity").value.trim();
+        const phone = document.getElementById("deliveryPhone").value.trim();
+        const payment = document.getElementById("paymentMethod").value;
+        const total = getCartTotal();
+
+        alert(
+            "Thank you, " + name + "!\n\n" +
+            "Your GEAR order has been placed successfully.\n" +
+            "Total: " + formatPrice(total) + "\n" +
+            "Payment: " + payment + "\n" +
+            "Deliver to: " + address + ", " + city + "\n" +
+            "Contact: " + phone
+        );
+
+        saveCart([]);
+        displayCartPage();
+        checkoutForm.reset();
+
+        const checkoutModal = document.getElementById("checkoutModal");
+        checkoutModal.classList.remove("active");
+        document.body.classList.remove("modal-open");
     });
 }
 

@@ -74,6 +74,71 @@
         </div>
 
     </section>
+
+    <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <div class="checkout-modal-backdrop" data-close-checkout></div>
+        <div class="checkout-modal-content">
+            <button class="modal-close" data-close-checkout aria-label="Close checkout">
+                <i class="fas fa-xmark"></i>
+            </button>
+
+            <div class="checkout-heading">
+                <p class="section-label">DELIVERY INFORMATION</p>
+                <h2 id="checkoutTitle">COMPLETE YOUR ORDER</h2>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-grid">
+                    <label>
+                        Full Name
+                        <input type="text" id="deliveryName" required placeholder="Juan Dela Cruz">
+                    </label>
+                    <label>
+                        Mobile Number
+                        <input type="tel" id="deliveryPhone" required placeholder="09XX XXX XXXX">
+                    </label>
+                    <label>
+                        Email Address
+                        <input type="email" id="deliveryEmail" required placeholder="name@example.com">
+                    </label>
+                    <label>
+                        Province / City
+                        <input type="text" id="deliveryCity" required placeholder="Metro Manila">
+                    </label>
+                    <label class="form-wide">
+                        Complete Delivery Address
+                        <textarea id="deliveryAddress" required rows="3" placeholder="House no., street, barangay, city, province"></textarea>
+                    </label>
+                    <label>
+                        Postal Code
+                        <input type="text" id="deliveryPostal" required placeholder="1000">
+                    </label>
+                    <label>
+                        Payment Method
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment</option>
+                            <option value="Cash on Delivery">Cash on Delivery</option>
+                            <option value="GCash">GCash</option>
+                            <option value="Card">Credit / Debit Card</option>
+                        </select>
+                    </label>
+                    <label class="form-wide">
+                        Delivery Instructions (Optional)
+                        <textarea id="deliveryNotes" rows="2" placeholder="Landmark, gate instructions, or preferred delivery time"></textarea>
+                    </label>
+                </div>
+
+                <div class="checkout-total">
+                    <span>Order Total</span>
+                    <strong id="checkoutTotal">₱0.00</strong>
+                </div>
+
+                <button type="submit" class="btn checkout-submit">
+                    PLACE ORDER
+                </button>
+            </form>
+        </div>
+    </div>
 </main>
 
 <footer class="footer">
