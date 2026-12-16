@@ -1194,3 +1194,72 @@ body.modal-open {
     }
     
 }
+
+/* ================================
+   GEAR TEAM PHOTO SECTION
+================================ */
+
+.team-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 70px 30px;
+    text-align: center;
+}
+
+.team-heading {
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.team-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.team-heading h2 span {
+    color: var(--green);
+}
+
+.team-heading p:last-child {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.team-image {
+    max-width: 850px;
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(117, 243, 74, 0.12);
+}
+
+.team-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.team-image:hover img {
+    transform: scale(1.03);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+    .team-section {
+        padding: 45px 20px;
+    }
+
+    .team-heading h2 {
+        font-size: 25px;
+    }
+
+    .team-image {
+        border-radius: 8px;
+    }
+}
