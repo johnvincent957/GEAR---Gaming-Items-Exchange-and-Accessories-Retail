@@ -9,6 +9,19 @@ GEAR - GENERAL WEBSITE FUNCTIONS
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
+const isLoggedIn = localStorage.getItem("gearLoggedIn") === "true";
+
+if (navLinks) {
+    navLinks.classList.toggle("logged-in", isLoggedIn);
+}
+
+document.querySelectorAll(".header-account").forEach(function(accountLink) {
+    if (isLoggedIn) {
+        accountLink.href = "profile.html";
+        accountLink.innerHTML = '<i class="fas fa-user"></i><span>My Profile</span>';
+    }
+});
+
 if (menuToggle && navLinks) {
 
     menuToggle.addEventListener("click", function() {

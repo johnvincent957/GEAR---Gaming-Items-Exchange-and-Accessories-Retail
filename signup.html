@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEAR | Sign Up</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">G<span>EAR</span><small>.</small></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </a>
+                <a href="login.html" class="header-account" id="headerAccount">
+                    <i class="fas fa-user"></i>
+                    <span><small>Login /</small> Sign Up</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <p class="section-label">JOIN GEAR</p>
+            <h1>CREATE <span>ACCOUNT</span></h1>
+            <p>Sign up to buy gaming gear and manage your profile.</p>
+        </section>
+
+        <section class="section auth-section">
+            <div class="auth-card">
+                <div class="auth-heading">
+                    <div class="auth-icon"><i class="fas fa-user-plus"></i></div>
+                    <h2>SIGN UP</h2>
+                    <p>Create your GEAR account.</p>
+                </div>
+
+                <form id="signupForm" class="auth-form">
+                    <div class="profile-input-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="Enter your full name" required autocomplete="name">
+                    </div>
+                    <div class="profile-input-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required autocomplete="email">
+                    </div>
+                    <div class="profile-input-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="signupPassword" minlength="6" placeholder="Create a password" required autocomplete="new-password">
+                            <button type="button" id="toggleSignupPassword" aria-label="Show password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="profile-save-btn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    <p id="signupStatus" class="profile-status" role="status" aria-live="polite"></p>
+                    <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">G<span>EAR</span><small>.</small></a>
+        <p>Gaming Items Exchange and Accessories Retail.</p>
+        <div class="footer-bottom">© 2026 GEAR. All Rights Reserved.</div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/signup.js"></script>
+</body>
+</html>

@@ -50,6 +50,11 @@ function updateCartCount() {
 /* ADD TO CART */
 
 function addToCart(productId) {
+    if (localStorage.getItem("gearLoggedIn") !== "true") {
+        window.location.href = "login.html";
+        return;
+    }
+
     const product = products.find(item => item.id === productId);
 
     if (!product) return;
@@ -252,6 +257,11 @@ const checkoutButton = document.getElementById("checkoutButton");
 if (checkoutButton) {
     checkoutButton.addEventListener("click", function() {
 
+        if (localStorage.getItem("gearLoggedIn") !== "true") {
+            window.location.href = "login.html";
+            return;
+        }
+
         const cart = getCart();
 
         if (cart.length === 0) {
@@ -300,6 +310,11 @@ const checkoutForm = document.getElementById("checkoutForm");
 if (checkoutForm) {
     checkoutForm.addEventListener("submit", function(event) {
         event.preventDefault();
+
+        if (localStorage.getItem("gearLoggedIn") !== "true") {
+            window.location.href = "login.html";
+            return;
+        }
 
         if (!checkoutForm.checkValidity()) {
             checkoutForm.reportValidity();
